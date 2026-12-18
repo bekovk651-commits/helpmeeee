@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~*~ PSYCHE_PORTAL 99 :: ВЛИЯНИЕ КОМПЬЮТЕРНЫХ ИГР НА ПСИХИКУ ПОДРОСТКА!! ~*~</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Классический фон рабочего стола Windows 95/98 (#008080) по бокам */
+body {
+  background-color: #008080;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #008080 0%, #006666 50%, #004d4d 100%);
+  background-size: 24px 24px, 100% 100%;
+  color: #000000;
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 14px;
+}
+
+/* Внешнее окно браузера Windows 98 / Netscape */
+.win98-browser {
+  max-width: 1140px;
+  margin: 0 auto;
+  background: #c0c0c0;
+  border: 3px outset #ffffff;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.65);
+}
+.titlebar {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  font-weight: bold;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.win-ctrls span {
+  display: inline-block; width: 18px; height: 18px; background: #c0c0c0; color: #000;
+  border: 2px outset #fff; text-align: center; line-height: 14px; font-size: 11px; margin-left: 2px;
+}
+.menubar {
+  background: #c0c0c0; border-bottom: 1px solid #808080; padding: 4px 8px;
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.btn98 {
+  background: #c0c0c0; border: 2px outset #ffffff; padding: 3px 10px;
+  font-size: 12px; font-weight: bold; color: #000; text-decoration: none; cursor: pointer;
+}
+.btn98:active { border-style: inset; }
+.addrbar {
+  background: #c0c0c0; padding: 4px 8px; border-bottom: 2px groove #fff;
+  display: flex; align-items: center; gap: 8px; font-size: 12px;
+}
+.addr-field {
+  background: #ffffff; border: 2px inset #808080; padding: 2px 8px; flex: 1;
+  font-family: "Courier New", monospace; color: #000080; font-weight: bold;
+}
+
+/* Белое поле портала внутри окна (как на японском скрине Biglobe) */
+.white-portal {
+  background: #ffffff;
+  padding: 14px;
+  border: 2px inset #808080;
+  margin: 4px;
+}
+
+/* Шапка в духе 90-х с толстым объёмным шрифтом (как на фото с планетами) и грязными градиентами */
+.hero-90s {
+  border: 3px ridge #000080;
+  background: linear-gradient(135deg, #fff8dc 0%, #e0ffff 50%, #ffe4e1 100%);
+  padding: 14px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.retro-impact-title {
+  font-family: Impact, "Arial Black", "Times New Roman", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  color: #000099;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0px #ffff00, -1px -1px 0px #ff0066;
+  line-height: 1.18;
+  margin-bottom: 8px;
+}
+.rainbow-bar {
+  height: 6px; border: none; margin: 8px 0;
+  background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00cc00, #00ffff, #0000ff, #cc00ff);
+}
+/* Тот самый «грязный» красно-зелёно-жёлтый градиент из 90-х */
+.dirty-grad-banner {
+  background: linear-gradient(90deg, #b30000 0%, #8a7300 45%, #006600 100%);
+  color: #ffff00;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 10px;
+  border: 2px outset #ffcc00;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.marquee-90s {
+  background: #ffff00; border: 2px inset #808080; color: #cc0000;
+  font-weight: bold; font-size: 13px; padding: 3px 6px; margin-bottom: 12px;
+}
+
+/* Плотная 3-колоночная портальная сетка с «мусором», бейджами и информерами */
+.grid-portal {
+  display: grid;
+  grid-template-columns: 225px 1fr 225px;
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 920px) { .grid-portal { grid-template-columns: 1fr; } }
+
+/* Все блоки — в виде настоящих окон Windows 98 */
+.subwin {
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  margin-bottom: 12px;
+  box-shadow: 2px 2px 0 #808080;
+}
+.subwin-head {
+  background: linear-gradient(90deg, #000080, #008080);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12.5px;
+  padding: 3px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* Грязные ретро-градиенты для шапок отдельных окон */
+.subwin-head.dirty-rg { background: linear-gradient(90deg, #990000 0%, #5c6b00 50%, #005900 100%); color: #ffff66; }
+.subwin-head.dirty-pb { background: linear-gradient(90deg, #660066 0%, #004d4d 100%); color: #00ffff; }
+.subwin-body {
+  background: #ffffff;
+  border: 2px inset #808080;
+  margin: 3px;
+  padding: 10px;
+  color: #000000;
+}
+
+.blink-tag {
+  background: #ff0000; color: #ffff00; font-size: 10px; font-weight: bold;
+  padding: 1px 4px; border: 1px solid #000; animation: blnk 0.8s steps(2) infinite;
+}
+@keyframes blnk { 50% { opacity: 0.15; } }
+
+.nav98 { list-style: none; }
+.nav98 li { border-bottom: 1px dotted #999; padding: 5px 2px; }
+.nav98 a { color: #0000cc; font-weight: bold; text-decoration: underline; }
+.nav98 a:hover { background: #ffff00; color: #cc0000; }
+
+/* Кнопки табов и таблицы */
+.tabs98 { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.tab98 {
+  background: #c0c0c0; border: 2px outset #fff; padding: 5px 10px;
+  font-weight: bold; font-size: 12.5px; cursor: pointer;
+}
+.tab98.act-g { background: #ccffcc; border-style: inset; color: #004d00; }
+.tab98.act-r { background: #ffcccc; border-style: inset; color: #800000; }
+
+.tbl98 { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tbl98 td { border: 1px solid #808080; padding: 8px; vertical-align: top; }
+.tbl98 td.k { width: 32%; background: #e6f2ff; font-weight: bold; color: #000066; }
+.tbl98.r-tbl td.k { background: #ffe6e6; color: #800000; }
+
+/* Мифы и тест в духе старых форумов */
+.myth98 {
+  border: 2px outset #999; background: #fffbe6; padding: 9px; margin-bottom: 8px; cursor: pointer;
+}
+.myth98:hover { background: #ffffcc; }
+.myth98.rev { border-style: inset; background: #e6ffe6; }
+
+.q98 { border-bottom: 1px dashed #808080; padding-bottom: 8px; margin-bottom: 10px; }
+.q98 p { font-weight: bold; margin-bottom: 5px; }
+.opt98 { display: block; padding: 5px 8px; margin: 3px 0; background: #f2f2f2; border: 1px solid #999; cursor: pointer; }
+.opt98:hover { background: #e0f0ff; }
+.opt98.sel { background: #000080; color: #ffff00; font-weight: bold; }
+
+/* Старенький телевизор внизу для списка литературы */
+.tv90-wrap { margin-top: 14px; display: flex; justify-content: center; }
+.tv90-case {
+  background: linear-gradient(145deg, #595959, #2b2b2b);
+  border: 4px ridge #777; border-radius: 26px; padding: 18px 20px 24px;
+  max-width: 760px; width: 100%; box-shadow: 5px 5px 0 #000;
+}
+.tv90-glass {
+  border: 5px inset #111; border-radius: 20px; padding: 14px;
+  background: radial-gradient(ellipse at bottom, #2e7d32 0%, #1b5e20 42%, #1565c0 44%, #64b5f6 100%);
+}
+.tv90-paper {
+  background: rgba(255, 255, 255, 0.94); border: 2px outset #fff; padding: 12px 14px; color: #000;
+}
+.tv90-bottom { display: flex; justify-content: space-between; color: #ccc; font-family: "Courier New", monospace; font-size: 12px; margin-top: 8px; padding: 0 8px; }
+
+.status98 {
+  background: #c0c0c0; border-top: 2px groove #fff; padding: 3px 8px;
+  font-size: 12px; display: flex; justify-content: space-between;
+}
+
+@media print {
+  body { background: #fff !important; padding: 0 !important; }
+  .win98-browser, .white-portal, .subwin, .subwin-body { border: none !important; box-shadow: none !important; background: #fff !important; }
+  .titlebar, .menubar, .addrbar, .marquee-90s, .col-side, #sec-quiz, .tabs98, .rainbow-bar, .status98 { display: none !important; }
+  .grid-portal { display: block !important; }
+  .tbl98 td { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+<div class="win98-browser">
+  <div class="titlebar">
+    <span>Microsoft Internet Explorer 5.0 — [PSYCHE_PORTAL 99 :: Проект 11А]</span>
+    <div class="win-ctrls"><span>_</span><span>□</span><span>X</span></div>
+  </div>
+
+  <div class="menubar">
+    <a href="#sec-analysis" class="btn98">◀ Анализ</a>
+    <a href="#sec-myths" class="btn98">★ Мифы!!</a>
+    <a href="#sec-quiz" class="btn98">✔ Тест!!</a>
+    <a href="#sec-memo" class="btn98">📋 Памятка</a>
+    <button class="btn98" onclick="window.print()">🖨 Печать ГОСТ А4</button>
+    <span style="margin-left:auto; font-size:11px; font-weight:bold; color:#000080;">[ONLINE: 1999-2026]</span>
+  </div>
+
+  <div class="addrbar">
+    <b>Address:</b>
+    <div class="addr-field">http://dolinsk-school2.ru</div>
+  </div>
+
+  <div class="white-portal">
+    <div class="hero-90s">
+      <div class="retro-impact-title">★ ВЛИЯНИЕ КОМПЬЮТЕРНЫХ ИГР НА ПСИХИКУ ПОДРОСТКА!! ★</div>
+      <hr class="rainbow-bar">
+      <div class="dirty-grad-banner">
+        !!! ВНИМАНИЕ !!! ИНДИВИДУАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ 11 КЛАССА // ЦИФРОВАЯ ГИГИЕНА И ПСИХОЛОГИЯ !!!
+      </div>
+    </div>
+
+    <div class="marquee-90s">
+      <marquee scrollamount="6">★ ДОБРО ПОЖАЛОВАТЬ НА ПОРТАЛ ИССЛЕДОВАНИЯ!! ★ ГДЕ ГРАНЬ МЕЖДУ ПОЛЕЗНЫМ ТРЕНАЖЁРОМ МОЗГА И ИГРОВОЙ ЗАВИСИМОСТЬЮ (МКБ-11 ВОЗ)? ★ ПРОЙДИ ТЕСТ ПРЯМО СЕЙЧАС!! ★</marquee>
+    </div>
+
+    <div class="grid-portal">
+      <!-- ЛЕВАЯ КОЛОНКА: Навигация, Паспорт, Информеры -->
+      <div class="col-side">
+        <div class="subwin">
+          <div class="subwin-head"><span>:: МЕНЮ ПОРТАЛА ::</span><span>[?]</span></div>
+          <div class="subwin-body">
+            <ul class="nav98">
+              <li>▶ <a href="#sec-analysis">Плюсы и риски!</a></li>
+              <li>▶ <a href="#sec-myths">Мифы vs Факты!</a> <span class="blink-tag">NEW!</span></li>
+              <li>▶ <a href="#sec-quiz">Тест психики!!</a> <span class="blink-tag">HOT!</span></li>
+              <li>▶ <a href="#sec-memo">Памятка игроку!</a></li>
+              <li>▶ <a href="#sec-tv">Источники (ТВ)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subwin">
+          <div class="subwin-head dirty-rg"><span>:: ПАСПОРТ АВТОРА ::</span><span>[i]</span></div>
+          <div class="subwin-body" style="font-size:13px;">
+            <p><b>Автор:</b><br>Беков Клим Рафаилович (18 лет)</p><hr style="margin:6px 0;">
+            <p><b>Школа:</b><br>МБОУ СОШ № 2 г. Долинска, 11А класс</p><hr style="margin:6px 0;">
+            <p><b>Продукт:</b><br>Веб-памятка (2026 г.)</p>
+          </div>
+        </div>
+
+        <div class="subwin">
+          <div class="subwin-head dirty-pb"><span>:: СЧЁТЧИК ХИТОВ ::</span></div>
+          <div class="subwin-body" style="text-align:center;">
+            <div style="font-size:11px; font-weight:bold;">ВЫ ПОСЕТИТЕЛЬ №</div>
+            <div style="background:#000; color:#00ff00; font-family:'Courier New',monospace; font-size:20px; font-weight:bold; letter-spacing:3px; padding:3px 8px; border:2px inset #808080; margin:4px 0;">001999</div>
+            <div style="background:#ffff00; border:1px solid #000; font-size:11px; font-weight:bold; padding:2px;">★ 100% БЕЗ ВИРУСОВ!! ★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: Основные окна Windows -->
+      <div>
+        <div class="subwin" id="sec-analysis">
+          <div class="subwin-head"><span>[01] НАУЧНЫЙ АНАЛИЗ: ДВЕ СТОРОНЫ ВЛИЯНИЯ!!</span><span>[_][□][X]</span></div>
+          <div class="subwin-body">
+            <div class="tabs98">
+              <button class="tab98 act-g" id="b-pros" onclick="setSide('pros')">[+] ПОЗИТИВНОЕ ВЛИЯНИЕ (РЕСУРС!)</button>
+              <button class="tab98" id="b-cons" onclick="setSide('cons')">[!] ПОТЕНЦИАЛЬНЫЕ РИСКИ (ОПАСНО!)</button>
+            </div>
+
+            <table class="tbl98" id="tbl-pros">
+              <tr><td class="k">1. Реакция и внимание</td><td>Динамичные игры тренируют скорость реакции, зрительно-моторную координацию и распределение внимания при дефиците времени.</td></tr>
+              <tr><td class="k">2. Социализация</td><td>Командные онлайн-проекты учат договариваться в стрессовых ситуациях, распределять роли и находить друзей по интересам.</td></tr>
+              <tr><td class="k">3. Снятие стресса</td><td>Умеренные игровые сессии (1–1.5 часа после учёбы) помогают эмоционально разгрузиться и снизить учебную тревожность.</td></tr>
+            </table>
+
+            <table class="tbl98 r-tbl" id="tbl-cons" style="display:none;">
+              <tr><td class="k">1. Нарушение сна!!</td><td>Вечерние сессии подавляют выработку мелатонина из-за синего спектра экрана и выброса адреналина, вызывая недосып.</td></tr>
+              <tr><td class="k">2. Тильт и агрессия!!</td><td>Рейтинговые матчи провоцируют резкие скачки дофамина и кортизола, вызывая вспышки раздражительности при проигрышах.</td></tr>
+              <tr><td class="k">3. Зависимость (МКБ-11)!!</td><td>При потере контроля над временем, когда игры вытесняют учёбу, сон и живое общение в течение 12 месяцев, формируется расстройство.</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="subwin" id="sec-myths">
+          <div class="subwin-head dirty-rg"><span>[02] ★ РАЗОБЛАЧЕНИЕ МИФОВ 1000%!! (НАЖМИ НА КАРТОЧКУ!) ★</span><span>[_][□][X]</span></div>
+          <div class="subwin-body">
+            <div class="myth98" onclick="flipMyth98(this, 0)">
+              <b style="color:#b30000;">★ МИФ #1:</b> «Жестокие игры напрямую делают подростков агрессивными в реальности!!»<br>
+              <span style="font-size:12px; color:#0000cc; font-weight:bold;">[Кликни сюда, чтобы узнать научный факт &gt;&gt;]</span>
+            </div>
+            <div class="myth98" onclick="flipMyth98(this, 1)">
+              <b style="color:#b30000;">★ МИФ #2:</b> «Если подросток много играет, у него 100% зависимость!!»<br>
+              <span style="font-size:12px; color:#0000cc; font-weight:bold;">[Кликни сюда, чтобы узнать научный факт &gt;&gt;]</span>
+            </div>
+            <div class="myth98" onclick="flipMyth98(this, 2)">
+              <b style="color:#b30000;">★ МИФ #3:</b> «Компьютерные игры бесполезны для учёбы и интеллекта!!»<br>
+              <span style="font-size:12px; color:#0000cc; font-weight:bold;">[Кликни сюда, чтобы узнать научный факт &gt;&gt;]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subwin" id="sec-quiz">
+          <div class="subwin-head dirty-pb"><span>[03] ★ ОНЛАЙН-ТЕСТ САМОДИАГНОСТИКИ ПСИХИКИ!! ★</span><span>[_][□][X]</span></div>
+          <div class="subwin-body">
+            <div id="quiz-mount"></div>
+            <button class="btn98" style="margin-top:8px; padding:6px 14px; background:#ffff00;" onclick="runTest98()">▶ ПРОВЕРИТЬ РЕЗУЛЬТАТ СКАНИРОВАНИЯ!!</button>
+            <div id="test-out" style="display:none; margin-top:10px; padding:10px; border:2px inset #808080; background:#f9f9f9;"></div>
+          </div>
+        </div>
+
+        <div class="subwin" id="sec-memo">
+          <div class="subwin-head"><span>[04] ПРАКТИЧЕСКАЯ ПАМЯТКА ЗДОРОВОГО ГЕЙМИНГА!!</span><span>[_][□][X]</span></div>
+          <div class="subwin-body">
+            <div class="tabs98">
+              <button class="tab98 act-g" id="mb-teen" onclick="setMemo98('teen')">ДЛЯ ПОДРОСТКА!</button>
+              <button class="tab98" id="mb-par" onclick="setMemo98('par')">ДЛЯ РОДИТЕЛЕЙ!</button>
+            </div>
+            <table class="tbl98" id="mt-teen">
+              <tr><td class="k">1. Правило 20-20-20</td><td>Каждые 20 минут переводи взгляд от монитора на объект в 6 метрах на 20 секунд. Между матчами разминай шею!</td></tr>
+              <tr><td class="k">2. Гигиена сна</td><td>Заканчивай напряжённые рейтинговые игры за 1 час до сна и включай ночной фильтр синего света.</td></tr>
+              <tr><td class="k">3. Стоп-тильт</td><td>Проиграл 2 катки подряд на нервах — закрой игру на 30 минут. Попытка «отыграться» истощает психику!</td></tr>
+              <tr><td class="k">4. Баланс дня</td><td>Сначала учёба, еда и физическая активность, а затем игровая сессия как заслуженный отдых.</td></tr>
+            </table>
+            <table class="tbl98" id="mt-par" style="display:none;">
+              <tr><td class="k">1. Без резких обрывов</td><td>Внезапное выключение ПК посреди онлайн-матча вызывает стресс. Договаривайтесь заранее: «Доиграй раунд и завершаем».</td></tr>
+              <tr><td class="k">2. Искренний интерес</td><td>Узнайте, во что играет подросток и что его там привлекает (командная тактика, сюжет, общение).</td></tr>
+              <tr><td class="k">3. Чёткий график</td><td>Совместно составьте расписание дня, где есть выделенное время на игры без упрёков.</td></tr>
+              <tr><td class="k">4. Альтернатива</td><td>Если ребёнок уходит в игры от одиночества или неуспеха в школе, помогите найти кружок или хобби в реале.</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: Ретро-информеры, погода, баннеры (как на японском скрине) -->
+      <div class="col-side">
+        <div class="subwin">
+          <div class="subwin-head dirty-rg"><span>:: КРИТЕРИИ ВОЗ ::</span><span>[!]</span></div>
+          <div class="subwin-body" style="font-size:12.5px;">
+            <b style="color:#990000;">МКБ-11 (Код 6C51):</b><br><br>
+            1. Потеря контроля над временем игры!<br><br>
+            2. Игра важнее сна, еды и учёбы!<br><br>
+            3. Продолжение игры вопреки проблемам!
+          </div>
+        </div>
+
+        <div class="subwin">
+          <div class="subwin-head"><span>:: ИНФОРМЕР СЕТИ ::</span></div>
+          <div class="subwin-body" style="font-size:12px;">
+            <div style="background:#e6ffe6; border:1px solid #008000; padding:5px; margin-bottom:6px;">
+              <b>ПРОГНОЗ ПОГОДЫ:</b><br>
+              г. Долинск: +18°C ☀<br>
+              Уровень тильта: <b>НИЗКИЙ</b>
+            </div>
+            <div style="background:#fff0f5; border:1px solid #cc0066; padding:5px;">
+              <b>ГОРОСКОП ГЕЙМЕРА:</b><br>
+              Сегодня удачный день для сдачи проекта на <b>5 баллов!!</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="subwin">
+          <div class="subwin-head dirty-pb"><span>:: БАННЕРЫ 90-Х ::</span></div>
+          <div class="subwin-body" style="text-align:center;">
+            <div style="background:linear-gradient(90deg,#ff0000,#008000); color:#ffff00; font-weight:bold; font-size:11px; padding:6px; border:2px outset #fff; margin-bottom:6px;">
+              ★ НЕТ ЗАВИСИМОСТИ!! ★
+            </div>
+            <div style="background:#000080; color:#00ffff; font-family:'Courier New',monospace; font-size:11px; padding:5px; border:2px inset #808080;">
+              MADE WITH NOTEPAD<br>HTML 4.01 READY
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Классическое окно Windows 98 со списком литературы (вместо телевизора) -->
+    <div class="subwin" id="sec-tv" style="margin-top:12px;">
+      <div class="subwin-head dirty-rg">
+        <span>[05] НАУЧНАЯ БАЗА И СПИСОК ЛИТЕРАТУРЫ (ПРОЕКТ 11А)</span>
+        <span class="win-ctrls"><span>_</span><span>□</span><span>X</span></span>
+      </div>
+      <div class="subwin-body" style="font-size:13.5px; line-height:1.6;">
+        <p style="margin-bottom:6px;">1. <b>Всемирная организация здравоохранения (ВОЗ).</b> Международная классификация болезней 11-го пересмотра (МКБ-11): раздел «Игровое расстройство» (код 6C51).</p>
+        <p style="margin-bottom:6px;">2. <b>Грин Ш., Бавелье Д.</b> «Влияние видеоигр на зрительное внимание и когнитивную гибкость» // Журнал Nature.</p>
+        <p style="margin-bottom:6px;">3. <b>Солдатова Г. У., Рассказова Е. И.</b> «Цифровая социализация подростков и психологическая безопасность в сети». — М.: МГУ.</p>
+        <p>4. <b>Войскунский А. Е.</b> «Психология и Интернет: феномен киберзависимости». — М.: Акрополь.</p>
+        <div style="text-align:right; font-size:11px; color:#d0d0d0; margin-top:6px; user-select:none;">sleep or it comes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status98">
+    <span>Готово (Индивидуальный проект 11А — Беков Клим Рафаилович, МБОУ СОШ № 2 г. Долинска)</span>
+    <span>Интернет | 100%</span>
+  </div>
+</div>
+
+<script>
+function setSide(mode) {
+  document.getElementById('b-pros').className = (mode === 'pros') ? 'tab98 act-g' : 'tab98';
+  document.getElementById('b-cons').className = (mode === 'cons') ? 'tab98 act-r' : 'tab98';
+  document.getElementById('tbl-pros').style.display = (mode === 'pros') ? 'table' : 'none';
+  document.getElementById('tbl-cons').style.display = (mode === 'cons') ? 'table' : 'none';
+}
+
+var myths98 = [
+  { m: "«Жестокие игры напрямую делают подростков агрессивными в реальности!!»", f: "Исследования APA и Оксфордского университета показывают: игры вызывают кратковременное раздражение при проигрыше (тильт), но не являются причиной реального насилия." },
+  { m: "«Если подросток много играет, у него 100% зависимость!!»", f: "Зависимость определяется не количеством часов, а потерей контроля: когда человек не может остановиться, даже если рушатся учёба, здоровье и отношения." },
+  { m: "«Компьютерные игры бесполезны для учёбы и интеллекта!!»", f: "Стратегии, головоломки и RPG развивают пространственное мышление, логику, планирование и значительно повышают уровень английского языка." }
+];
+
+function flipMyth98(el, idx) {
+  var rev = el.classList.toggle('rev');
+  if (rev) {
+    el.innerHTML = '<b style="color:#006600;">✔ НАУЧНЫЙ ФАКТ #' + (idx + 1) + ':</b> ' + myths98[idx].f + '<br><span style="font-size:12px; color:#004d00; font-weight:bold;">[Нажми, чтобы вернуть миф &lt;&lt;]</span>';
+  } else {
+    el.innerHTML = '<b style="color:#b30000;">★ МИФ #' + (idx + 1) + ':</b> ' + myths98[idx].m + '<br><span style="font-size:12px; color:#0000cc; font-weight:bold;">[Кликни сюда, чтобы узнать научный факт &gt;&gt;]</span>';
+  }
+}
+
+var quiz98 = [
+  { q: "1. Сколько времени в будний день ты проводишь за играми?", o: ["До 1.5–2 часов после всех дел", "3–4 часа, иногда откладываю уроки", "Более 5 часов, играю до глубокой ночи"] },
+  { q: "2. Как ты реагируешь, если просят прервать игру?", o: ["Спокойно доигрываю раунд и выхожу", "Раздражаюсь, спорю, но выключаю", "Испытываю сильный гнев или игнорирую"] },
+  { q: "3. Жертвуешь ли ты сном или приёмом пищи ради игры?", o: ["Почти никогда, режим важнее", "Бывает по выходным", "Регулярно ложусь под утро из-за игр"] },
+  { q: "4. Используешь ли игры как единственный способ уйти от проблем?", o: ["Нет, есть спорт, прогулки, музыка, друзья", "Иногда захожу, чтобы ни о чём не думать", "Да, без игр не чувствую интереса к жизни"] },
+  { q: "5. Как изменилась успеваемость в школе за последний год?", o: ["Осталась стабильной или выросла", "Немного просела по отдельным предметам", "Сильно ухудшилась, появились долги"] }
+];
+
+var ans98 = {};
+var qMount = document.getElementById('quiz-mount');
+if (qMount) {
+  quiz98.forEach(function(item, idx) {
+    var box = document.createElement('div');
+    box.className = 'q98';
+    var p = document.createElement('p');
+    p.textContent = item.q;
+    box.appendChild(p);
+    item.o.forEach(function(txt, val) {
+      var row = document.createElement('div');
+      row.className = 'opt98';
+      row.textContent = '[ ] ' + txt;
+      row.onclick = function() {
+        ans98[idx] = val;
+        var all = box.querySelectorAll('.opt98');
+        for (var i = 0; i < all.length; i++) {
+          all[i].classList.toggle('sel', i === val);
+          all[i].textContent = (i === val ? '[X] ' : '[ ] ') + item.o[i];
+        }
+      };
+      box.appendChild(row);
+    });
+    qMount.appendChild(box);
+  });
+}
+
+function setMemo98(who) {
+  document.getElementById('mb-teen').className = (who === 'teen') ? 'tab98 act-g' : 'tab98';
+  document.getElementById('mb-par').className = (who === 'par') ? 'tab98 act-g' : 'tab98';
+  document.getElementById('mt-teen').style.display = (who === 'teen') ? 'table' : 'none';
+  document.getElementById('mt-par').style.display = (who === 'par') ? 'table' : 'none';
+}
+
+function runTest98() {
+  var out = document.getElementById('test-out');
+  out.style.display = 'block';
+  if (Object.keys(ans98).length < 5) {
+    out.style.background = '#ffffcc';
+    out.innerHTML = '<b style="color:#cc0000;">[ВНИМАНИЕ!!]:</b> Ответь на все 5 вопросов теста, чтобы получить результат!';
+    return;
+  }
+  var sum = Object.values(ans98).reduce(function(a, b) { return a + b; }, 0);
+  if (sum <= 2) {
+    out.style.background = '#e6ffe6';
+    out.innerHTML = '<b style="color:#006600; font-size:15px;">★ СТАТУС: ЗЕЛЁНАЯ ЗОНА (' + sum + ' из 10 баллов) — ЗДОРОВЫЙ БАЛАНС!! ★</b>' +
+      '<p style="margin-top:6px;">Твоё отношение к компьютерным играм сбалансированное. Игры остаются полезным хобби и тренажёром для ума!</p>' +
+      '<div style="margin-top:8px; padding:8px 12px; border:2px ridge #ffaa00; background:linear-gradient(90deg,#ffcccc,#ffff99,#ccffcc); display:flex; justify-content:space-between; align-items:center;">' +
+      '<b>★ ☆ ★ ИДЕАЛЬНЫЙ РЕЗУЛЬТАТ ★ ☆ ★</b>' +
+      '<span style="font-family:Impact,sans-serif; font-size:30px; color:#cc0000; text-shadow:2px 2px 0 #ffff00;">100!!!</span></div>';
+  } else if (sum <= 6) {
+    out.style.background = '#fffbe6';
+    out.innerHTML = '<b style="color:#996600; font-size:15px;">СТАТУС: ЖЁЛТАЯ ЗОНА (' + sum + ' из 10 баллов) — ЕСТЬ ПЕРЕКОС!</b>' +
+      '<p style="margin-top:6px;">Появились первые признаки утомления. Обрати внимание на режим сна и правило «Стоп-тильт» в памятке ниже.</p>';
+  } else {
+    out.style.background = '#ffe6e6';
+    out.innerHTML = '<b style="color:#b30000; font-size:15px;">СТАТУС: КРАСНАЯ ЗОНА (' + sum + ' из 10 баллов) — ВЫСОКИЙ РИСК ЗАВИСИМОСТИ!!</b>' +
+      '<p style="margin-top:6px;">Игры начинают вытеснять сон, учёбу и живое общение. Рекомендуется сократить вечерние сессии и обсудить это с близкими или психологом.</p>';
+  }
+}
+
+// Интерактив для декоративных кнопок окон [X], [_], [?] в духе Windows 98
+document.querySelectorAll('.win-ctrls span, .subwin-head span:last-child').forEach(function(btn) {
+  btn.style.cursor = 'pointer';
+  btn.onclick = function() {
+    var txt = btn.textContent.trim();
+    if (txt === 'X' || txt === '[X]') {
+      alert('Окно защищено протоколом проекта 11А! Закрытие заблокировано.');
+    } else if (txt === '_' || txt === '[_]') {
+      var winBody = btn.closest('.subwin') ? btn.closest('.subwin').querySelector('.subwin-body') : null;
+      if (winBody) winBody.style.display = (winBody.style.display === 'none') ? 'block' : 'none';
+    } else if (txt === '[?]' || txt === '[i]') {
+      alert('PSYCHE_PORTAL 99 // Индивидуальный проект Бекова Клима Рафаиловича (11А, МБОУ СОШ № 2 г. Долинска).');
+    }
+  };
+});
+</script>
+
+<!-- Плавающий контейнер для всплывающих окон 90-х -->
+<div id="popup-zone" style="position:fixed; inset:0; pointer-events:none; z-index:9999;"></div>
+
+<script>
+(function() {
+  // Добавляем кнопку вызова каскада окон в верхнюю панель браузера
+  var menubar = document.querySelector('.menubar');
+  if (menubar) {
+    var spamBtn = document.createElement('button');
+    spamBtn.className = 'btn98';
+    spamBtn.style.background = '#ffff00';
+    spamBtn.style.color = '#cc0000';
+    spamBtn.textContent = '⚠ ВЫЗВАТЬ ОКНА 99!!';
+    spamBtn.onclick = function() {
+      for (var i = 0; i < 5; i++) {
+        (function(step) {
+          setTimeout(function() {
+            spawnRetroPopup(step * 28, step * 26);
+          }, step * 160);
+        })(i);
+      }
+    };
+    menubar.insertBefore(spamBtn, menubar.lastElementChild);
+  }
+
+  var popupsData = [
+    {
+      title: "!!! ВНИМАНИЕ: ТИЛЬТ-ТРЕВОГА !!!",
+      headBg: "linear-gradient(90deg, #990000, #ff0000)",
+      bodyBg: "#ffffcc",
+      text: "<b>ОБНАРУЖЕНО 2 ПОРАЖЕНИЯ ПОДРЯД!!</b><br>Срочно закрой игру на 30 минут, иначе уровень кортизола пробьёт потолок!!",
+      btn: "ОК, ПОНЯЛ!!"
+    },
+    {
+      title: "★ ПОЗДРАВЛЯЕМ ПОСЕТИТЕЛЯ № 1999!! ★",
+      headBg: "linear-gradient(90deg, #000080, #008080)",
+      bodyBg: "#e6ffe6",
+      text: "<b>ВЫ ВЫИГРАЛИ ЗДОРОВУЮ ПСИХИКУ!!</b><br>Соблюдай правило 20-20-20 для глаз и спи минимум 8 часов!!",
+      btn: "ЗАБРАТЬ ПРИЗ!"
+    },
+    {
+      title: "Windows 98 — Критическая ошибка сна",
+      headBg: "linear-gradient(90deg, #800000, #4d004d)",
+      bodyBg: "#ffffff",
+      text: "<b>ОШИБКА 0x00MKБ11:</b> Файл <i>Melatonin.dll</i> заблокирован синим светом монитора. Завершите катку за 1 час до сна!",
+      btn: "ИСПРАВИТЬ"
+    },
+    {
+      title: ":: ИНФОРМЕР МБОУ СОШ № 2 г. ДОЛИНСКА ::",
+      headBg: "linear-gradient(90deg, #006600, #8a7300)",
+      bodyBg: "#fff0f5",
+      text: "<b>ФАКТ ДНЯ (ВОЗ):</b><br>Умеренные игры (1–1.5 часа) тренируют реакцию и внимание, а 6 часов подряд — вызывают истощение!",
+      btn: "ПРИНЯТО!"
+    },
+    {
+      title: "СИСТЕМНОЕ СООБЩЕНИЕ // LAYER 07",
+      headBg: "linear-gradient(90deg, #000080, #1084d0)",
+      bodyBg: "#f0f8ff",
+      text: "<b>БАЛАНС ВОССТАНОВЛЕН:</b><br>Сначала домашка и прогулка — потом заслуженная катка с друзьями!!",
+      btn: "СОГЛАСЕН"
+    }
+  ];
+
+  var pIdx = 0;
+
+  window.spawnRetroPopup = function(offsetX, offsetY) {
+    var zone = document.getElementById('popup-zone');
+    if (!zone) return;
+    if (zone.children.length >= 6) {
+      zone.removeChild(zone.firstChild);
+    }
+
+    var item = popupsData[pIdx % popupsData.length];
+    pIdx++;
+
+    var win = document.createElement('div');
+    win.style.position = 'fixed';
+    win.style.pointerEvents = 'auto';
+    win.style.width = '300px';
+    win.style.background = '#c0c0c0';
+    win.style.border = '3px outset #ffffff';
+    win.style.boxShadow = '5px 5px 0px rgba(0,0,0,0.75)';
+    win.style.fontFamily = 'Tahoma, Arial, sans-serif';
+    win.style.fontSize = '12.5px';
+    win.style.color = '#000';
+
+    if (typeof offsetX === 'number') {
+      win.style.left = (120 + offsetX) + 'px';
+      win.style.top = (110 + offsetY) + 'px';
+    } else {
+      var corners = [
+        { right: '18px', bottom: '36px' },
+        { left: '18px', bottom: '36px' },
+        { right: '18px', top: '95px' }
+      ];
+      var pos = corners[Math.floor(Math.random() * corners.length)];
+      for (var k in pos) win.style[k] = pos[k];
+    }
+
+    win.innerHTML =
+      '<div style="background:' + item.headBg + '; color:#fff; font-weight:bold; padding:4px 7px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">' +
+        '<span>' + item.title + '</span>' +
+        '<span class="p-close" style="background:#c0c0c0; color:#000; border:2px outset #fff; width:17px; height:17px; text-align:center; line-height:13px; cursor:pointer; font-size:11px;">X</span>' +
+      '</div>' +
+      '<div style="background:' + item.bodyBg + '; border:2px inset #808080; margin:4px; padding:10px; line-height:1.45;">' +
+        '<div style="margin-bottom:10px;">' + item.text + '</div>' +
+        '<div style="text-align:center;">' +
+          '<button class="p-ok" style="background:#c0c0c0; border:2px outset #fff; padding:3px 14px; font-weight:bold; font-size:12px; cursor:pointer;">' + item.btn + '</button>' +
+        '</div>' +
+      '</div>';
+
+    var closeFn = function() { win.remove(); };
+    win.querySelector('.p-close').onclick = closeFn;
+    win.querySelector('.p-ok').onclick = closeFn;
+
+    zone.appendChild(win);
+  };
+
+  // Первое всплывающее окно через 3 секунды после входа, дальше раз в 14 секунд
+  setTimeout(function() { spawnRetroPopup(); }, 3000);
+  setInterval(function() {
+    if (document.getElementById('popup-zone').children.length < 2) {
+      spawnRetroPopup();
+    }
+  }, 14000);
+})();
+</script>
+</body>
+</html>
